@@ -12,8 +12,24 @@ import json
 import platform
 import subprocess
 import threading
-import tkinter as tk
-from tkinter import messagebox, simpledialog, ttk
+#import tkinter as tk
+import os
+from typing import List, Dict, Any, Optional, Literal
+import sys
+#from tkinter import messagebox, simpledialog, ttk
+# Check for headless environment
+HEADLESS_MODE = os.environ.get("HEADLESS_MODE", "false").lower() == "true"
+
+if not HEADLESS_MODE:
+    try:
+        import tkinter as tk
+        from tkinter import messagebox, simpledialog, ttk
+        GUI_AVAILABLE = True
+    except ImportError:
+        GUI_AVAILABLE = False
+        HEADLESS_MODE = True
+else:
+    GUI_AVAILABLE = False
 from typing import List, Dict, Any, Optional, Literal
 import sys
 import os
@@ -1503,3 +1519,35 @@ def main():
 
 if __name__ == "__main__":
     main()
+# Headless mode simulation functions
+def simulate_user_input(title: str, prompt: str, default_value: str = "", input_type: str = "text") -> Any:
+    """Simulate user input in headless mode"""
+    print(f"[HEADLESS MODE] Input requested - Title: {title}, Prompt: {prompt}")
+    print(f"[HEADLESS MODE] Using default value: {default_value}")
+    return default_value
+
+def simulate_user_choice(title: str, prompt: str, choices: List[str], allow_multiple: bool = False) -> Any:
+    """Simulate user choice in headless mode"""
+    print(f"[HEADLESS MODE] Choice requested - Title: {title}, Prompt: {prompt}")
+    print(f"[HEADLESS MODE] Options: {choices}")
+    if choices:
+        return choices[0] if not allow_multiple else [choices[0]]
+    return None
+
+def simulate_multiline_input(title: str, prompt: str, default_value: str = "") -> Any:
+    """Simulate multiline input in headless mode"""
+    print(f"[HEADLESS MODE] Multiline input requested - Title: {title}, Prompt: {prompt}")
+    print(f"[HEADLESS MODE] Using default value: {default_value}")
+    return default_value
+
+def simulate_confirmation(title: str, message: str) -> bool:
+    """Simulate confirmation in headless mode"""
+    print(f"[HEADLESS MODE] Confirmation requested - Title: {title}, Message: {message}")
+    print("[HEADLESS MODE] Auto-confirming: True")
+    return True
+
+def simulate_info(title: str, message: str) -> bool:
+    """Simulate info message in headless mode"""
+    print(f"[HEADLESS MODE] Info message - Title: {title}, Message: {message}")
+    return True
+
